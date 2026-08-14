@@ -1,0 +1,98 @@
+### 环境要求
+- Python 3.12+
+- Node.js 18+
+
+### 后端启动
+
+cd backend
+
+# 安装依赖
+pip install -r requirements.txt
+
+# 数据库迁移(不需要,如果数据库报错再运行)
+python manage.py makemigrations
+python manage.py migrate
+
+# 创建登录账号
+python manage.py createsuperuser
+
+# 启动开发服务器
+python manage.py runserver 0.0.0.0:8000
+
+# 清除音乐数据
+cd backend/core
+
+python clear.py
+
+
+### 前端启动
+
+cd frontend
+
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+
+
+### 访问应用
+
+- **前端页面**: http://localhost:5173
+- **后端 API**: http://127.0.0.1:8000/api/
+
+
+### 默认管理员账号
+
+- 用户名：`admin`
+- 密码：`123`
+
+## API 接口
+
+### 认证接口
+- `POST /api/token/` - 获取 JWT Token
+- `POST /api/token/refresh/` - 刷新 Token
+
+### 数据接口
+- `GET /api/qqmusic/songs/` - 获取歌曲列表
+- `GET /api/qqmusic/songs/by_singer/` - 按歌手查询歌曲
+- `GET /api/qqmusic/songs/top_hot/` - 获取最热歌曲
+- `GET /api/qqmusic/comments/` - 获取评论列表
+- `GET /api/qqmusic/comments/by_song/` - 按歌曲查询评论
+- `GET /api/qqmusic/singers/` - 获取歌手列表
+- `GET /api/qqmusic/playlists/` - 获取歌单列表
+- `GET /api/qqmusic/ranking-history/` - 获取榜单历史
+- `GET /api/qqmusic/ranking-history/by_song/` - 按歌曲查询排名趋势
+
+### 采集控制接口
+- `POST /api/qqmusic/collect_ranking/` - 采集榜单数据
+- `POST /api/qqmusic/collect_comments/` - 采集评论数据
+- `GET /api/qqmusic/ranking_stats/` - 获取统计信息
+- `GET /api/qqmusic/hot_songs/` - 获取实时热歌榜
+- `GET /api/qqmusic/hot_songs_local/` - 获取本地热歌列表
+
+## 功能模块
+
+### 1. 播放量热点分析
+- 每日热点记录
+- 滑动平均计算（3 日/7 日/15 日）
+- 增长率分析
+- 热度等级划分
+
+### 2. 评论情感分析
+- 评论数据采集
+- 情感标签分类（正面/负面/中性）
+- 情感评分
+- 统计分析报告
+
+### 3. 歌手热度分析
+- 歌手热度排名
+- 粉丝数统计
+- 歌曲/专辑数量
+- 热度指数计算
+
+### 4. 分析结果校验
+- 情感分类验证
+- 排名合理性验证
+- 评估指标记录
+
